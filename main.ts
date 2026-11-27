@@ -6,16 +6,16 @@
 // the same bytes are written on every run.
 //
 // The sentence is one remembered moment, not praise: a named dish
-// (crab-roe noodles), a place (a Yangzhou night market), a texture
-// (broth rich enough to gild the lips), and a small human turn at the
-// end — the old vendor laughing when a second bowl is ordered before
-// the first is finished. Fresh wording, no cliche, and it reads aloud
-// as one clean sentence.
+// (crab-roe noodles), a place (a Yangzhou night market), two senses
+// (steam smelling of crab and ginger, broth that gilded the lips),
+// and a small human turn at the end — the old vendor laughing when
+// a second bowl is ordered before the first is gone. Fresh wording,
+// no cliche, and it reads aloud as one clean sentence.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const TEXT =
-  "At a Yangzhou night market I ate crab-roe noodles so rich the broth gilded my lips, and the old vendor laughed when I ordered a second bowl before I'd finished the first.";
+  "At a Yangzhou night market I ate crab-roe noodles, steam smelling of crab and ginger, broth that gilded my lips, and the old vendor laughed when I ordered a second bowl before the first was gone.";
 
 // The gate counts characters, 1 to 200, and refuses a text of only
 // whitespace — check both here so a bad edit fails loudly instead of
@@ -26,6 +26,11 @@ if (length < 1 || length > 200) {
 }
 if (TEXT.trim().length === 0) {
   throw new Error("entry text must not be only whitespace");
+}
+// One sentence: no line break inside the text (the file adds exactly
+// one trailing newline when writing), and it ends on a full stop.
+if (TEXT.includes("\n") || !TEXT.endsWith(".")) {
+  throw new Error("entry text must be a single sentence ending with a full stop");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
